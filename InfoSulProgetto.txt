@@ -1,0 +1,59 @@
+Info su come setuppare il progetto se non hai mai usato Code Composer Studio
+-Installa Code Composer Studio
+-Installa la libreria sul Github del corso
+-Unzippala in C:/ti, assicurati che la cartella sia solo ti\simplelink_msp432p4_sdk_3_40_01_02 e non ti\simplelink_msp432p4_sdk_3_40_01_02\simplelink_msp432p4_sdk_3_40_01_02
+-Segui le info sul github del corso
+-Crea un progetto (o scaricalo da Github non so)
+-Finito le info del prof, rifare l'ultimo passaggio però con C:\ti\simplelink_msp432p4_sdk_3_40_01_02\source\ti\grlib\lib\ccs\m4f\grlib.a
+
+
+
+
+Info sul progetto
+-La cartella 'drivers' contiene librerie o robe di sistema per far andare la scheda
+-La cartella 'src' contiene il codice
+-La cartella 'audio' contiene gli audio (no way)
+-La cartella 'graphics' contiene cose relative alla visualizzazione senza logica del gioco
+	-Maze contiene la funzione per disegnare la mappa e la lista di tutte le mappe disponibili
+	-Sprites contiene solo le bitmap
+	-Visual contiene le funzioni per disegnare le bitmap
+	-Full_window contiene le funzioni per mostrare le schermate intere (avvio e game over)
+-La cartella 'logic' contiene cose relative alla logica del gioco
+	-State_machine gestisce il ciclo di vita del gioco
+	-Game_timer contiene il timer che genera i tick di gioco (1 tick = 150 ms)
+	-Game contiene la funzione che fa funzionare il gioco (muovere le entità)
+-La cartella 'entities' contiene cose relative ad entità che si muovono (pac man e fantasmi)
+	-Pac_man contiene la funzione per far muovere pac-man (con raccolta di monete) e la configurazione del joystick
+	-Ghost contiene la funzione per far muovere il fantasma
+	-Entity.h contiene l'enum e struct condivisa tra ghost e pacman
+	
+	
+	
+	
+Cose da fare
+-I fantasmi si rilasciano dalla gabbia in base alle monete mangiate, oppure se non mangi monete per 4 secondi
+	-Semplicemente gli sblocchi il movimento dandoli uno stato?? oppure più diretto cambiando dir o altro
+-I power-up quando vengono raccolti fanno scappare i fantasmi, se li prendi vinci X punti e il fantasma respawna in gabbia chiuso
+	-Il power-up è semplicemente una cella come le monete e viene raccolta normalmente come le monete in pac_man.c
+	-I fantasmi che scappano sono uno stato di una state machine?? perchè tutti scappano insieme, ma se respawna non scappa
+-I fantasmi hanno comportamenti diversi e sprite diverse
+	-Per semplicità e per non avere 4-8 file meglio aggiungere un GHOST_TYPE enum a ghost.c e creare 4 istanze??
+	-Il comportamento in questo caso può avere un unica funzione moveGhost pubblica, che usa uno switch sul tipo per chiamare la funzione specifica??
+-Ricaricare la mappa quando vinci con le monete respawnate e lo score salvato
+-Dare 3 vite a pacman, quando muore i fantasmi si richiudono ma la mappa con le monete e lo score rimangono uguali
+-Fare un menù di avvio con la possibilità di scegliere la mappa
+	-Menu a tendina e si usa il joystyck o i bottoni per muoversi
+	-Se con il joystick servirebbe separare l'inizializzazione da pac_man.c e metterla in un file comune
+	-La mappa in maze.c è già un array di matrici, quindi basta aggiungerle e associarle all'indice giusto (anche le altre funzioni sono pronte con l'indice)
+
+
+
+
+Opinioni
+-Lasciare sprites e visual separati perchè uno è il contenitore l'altro la funzionalità mi sembra più giusto
+-Lasciare maze con la sua funzione di disegno mi sembra giusto perchè lavora su blocchi e non pixel
+-Avere entity separato mi sembra corretto perchè sia pacman che i fantasmi si comportano allo stesso modo
+-Tenere nelle entities solo il movimento senza logica del gioco mi sembra corretto perchè altrimenti un entità ne gestisce altre e non c'è gerarchia
+-ChatGPT mi ha preso per le palle e fatto mettere getElapsedTime in game_timer, perchè cosi se cambio il calcolo del tempo basta cambiare il return e non in altri file
+-Avere game_timer separato mi sembra corretto perchè può essere usato da più robe
+-La cartella 'logic' se diventa troppo grossa va divisa in sotto sezioni (tipo state_machine e support)

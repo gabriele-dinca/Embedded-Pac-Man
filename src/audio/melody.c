@@ -6,12 +6,15 @@ typedef struct {
     uint16_t duration_ms;   // length of the note
 } Note;
 
+//https://open.spotify.com/intl-it/track/7INeCP91zoGzscgFF6MaXY
 static const Note melody[] = {
     {659, 100}, {0, 40}, {784, 100}, {0, 40}, {880, 180},
     {784, 100}, {0, 40}, {659, 100}, {0, 40}, {523, 180},
     {587, 100}, {659, 100}, {784, 220},
     {0, 120}
 };
+
+
 
 /*
  * Il tuo setup usa DCO a 3 MHz e SMCLK = DCO.

@@ -1,11 +1,11 @@
 #ifndef __MAZE_H__
 #define __MAZE_H__
 
+#include <src/graphics/visual.h>
 #include <stdint.h>
 #include <ti/grlib/grlib.h>
 #include "LcdDriver/Crystalfontz128x128_ST7735.h"
 
-#include "visual.h"
 
 // ************************ Definitions ************************
 
@@ -21,7 +21,6 @@
 // Graphic context
 extern Graphics_Context g_sContext;
 
-
 /*
  * This matrix is designed to resemble the original Pac-Man maze.
  * It is a 16x16 grid, with each cell drawn as an 8x8-pixel square,
@@ -34,23 +33,15 @@ extern CellType_t maze[ROWS][COLS];
 // ************************ Functions ************************
 
 /*
- * Initialize the maze using a specified theme
+ * Initialize the maze using a specified theme and a specified preset
  *
  * Params:
  *     - theme: colour palette to be used
+ *     - mazeNumber: selected maze from mazes list
  */
-void drawMaze(Theme_t theme);
+void drawMaze(Theme_t theme, uint8_t mazeNumber);
 
 
-/*
- * Colors the specified cell of the display using the specified color
- *
- * Params:
- *     - x: row of the maze matrix
- *     - y: column of the maze matrix
- *     - color: paint to be applied to the 8x8 cell
- */
-//void paintCell(uint8_t x, uint8_t y, int32_t color);
 
 
 #endif /* __MAZE_H__ */

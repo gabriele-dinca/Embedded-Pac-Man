@@ -1,13 +1,8 @@
-#include <stdint.h>
-#include <ti/grlib/grlib.h>
+#include "sprites.h"
 
-#include "pac_man.h"
-#include "visual.h"
+const uint8_t pacManBitmap[NUM_DIRECTIONS][SPRITE_SIZE][SPRITE_SIZE] = {
 
-
-static const uint8_t pacManBitmap[NUM_PAC_DIRECTIONS][SPRITE_SIZE][SPRITE_SIZE] = {
-
-   [PAC_UP] = {
+   [UP] = {
        {0, 0, 0, 0, 0, 0, 0, 0},
        {0, 0, 0, 0, 0, 0, 0, 0},
        {1, 0, 0, 0, 0, 0, 1, 0},
@@ -18,7 +13,7 @@ static const uint8_t pacManBitmap[NUM_PAC_DIRECTIONS][SPRITE_SIZE][SPRITE_SIZE] 
        {0, 0, 1, 1, 1, 0, 0, 0}
     },
 
-   [PAC_DOWN] = {
+   [DOWN] = {
        {0, 0, 0, 1, 1, 1, 0, 0},
        {0, 0, 1, 1, 1, 1, 1, 0},
        {0, 1, 1, 1, 0, 1, 1, 1},
@@ -30,7 +25,7 @@ static const uint8_t pacManBitmap[NUM_PAC_DIRECTIONS][SPRITE_SIZE][SPRITE_SIZE] 
     },
 
 
-    [PAC_RIGHT] = {
+    [RIGHT] = {
         {0, 0, 1, 1, 1, 1, 0, 0},
         {0, 1, 1, 1, 0, 0, 0, 0},
         {1, 1, 1, 0, 0, 0, 0, 0},
@@ -41,7 +36,7 @@ static const uint8_t pacManBitmap[NUM_PAC_DIRECTIONS][SPRITE_SIZE][SPRITE_SIZE] 
         {0, 0, 0, 0, 0, 0, 0, 0}
     },
 
-    [PAC_LEFT] = {
+    [LEFT] = {
         {0, 0, 1, 1, 1, 1, 0, 0},
         {0, 0, 0, 0, 1, 1, 1, 0},
         {0, 0, 0, 0, 0, 1, 1, 1},
@@ -52,7 +47,7 @@ static const uint8_t pacManBitmap[NUM_PAC_DIRECTIONS][SPRITE_SIZE][SPRITE_SIZE] 
         {0, 0, 0, 0, 0, 0, 0, 0}
     },
 
-    [PAC_NONE] = {
+    [NONE] = {
         {0, 0, 1, 1, 1, 1, 0, 0},
         {0, 1, 1, 1, 0, 0, 0, 0},
         {1, 1, 1, 0, 0, 0, 0, 0},
@@ -68,7 +63,7 @@ static const uint8_t pacManBitmap[NUM_PAC_DIRECTIONS][SPRITE_SIZE][SPRITE_SIZE] 
 
 
 
-static const uint8_t bitmaps[NUM_TYPES][SPRITE_SIZE][SPRITE_SIZE] = {
+const uint8_t bitmaps[NUM_TYPES][SPRITE_SIZE][SPRITE_SIZE] = {
     [COIN] = {
          {0, 0, 0, 0, 0, 0, 0, 0},
          {0, 0, 0, 0, 0, 0, 0, 0},
@@ -136,49 +131,3 @@ static const uint8_t bitmaps[NUM_TYPES][SPRITE_SIZE][SPRITE_SIZE] = {
         {1, 0, 0, 1, 1, 0, 0, 1}
     }
 };
-
-
-
-void drawPacMan(uint8_t x, uint8_t y, Theme_t theme, PacDirection_t dir) {
-    int8_t i, j;
-
-    for (i = 0; i < SPRITE_SIZE; i++) {
-        for (j = 0; j < SPRITE_SIZE; j++) {
-             if (pacManBitmap[dir][i][j] == 0) {
-                 Graphics_setForegroundColor(&g_sContext, cellColors[theme][PACM].primary);
-             } else {
-                 Graphics_setForegroundColor(&g_sContext, cellColors[theme][PACM].secondary);
-             }
-
-             Graphics_drawPixel(&g_sContext,
-                                y * SPRITE_SIZE + j,
-                                x * SPRITE_SIZE + i);
-        }
-    }
-}
-
-
-void drawCell(uint8_t x, uint8_t y, Theme_t theme, CellType_t type) {
-    int8_t i, j;
-
-    for (i = 0; i < SPRITE_SIZE; i++) {
-        for (j = 0; j < SPRITE_SIZE; j++) {
-             if (bitmaps[type][i][j] == 0) {
-                 Graphics_setForegroundColor(&g_sContext, cellColors[theme][type].primary);
-             } else {
-                 Graphics_setForegroundColor(&g_sContext, cellColors[theme][type].secondary);
-             }
-
-             Graphics_drawPixel(&g_sContext,
-                                y * SPRITE_SIZE + j,
-                                x * SPRITE_SIZE + i);
-        }
-    }
-}
-
-
-
-
-
-
-
