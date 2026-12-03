@@ -18,6 +18,7 @@ typedef enum {
     PACM,  // 3=pac_man
     POWP,  // 4=power pellet
     GHST,  // 5=ghost
+    HERT,  // 6=heart
     NUM_TYPES
 } CellType_t ;
 

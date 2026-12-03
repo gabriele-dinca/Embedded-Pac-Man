@@ -92,9 +92,3 @@ void _lightSensorInit() {
     __delay_cycles(100000);
 
 }
-
-
-
-
-
-

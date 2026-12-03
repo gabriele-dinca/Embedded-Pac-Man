@@ -54,7 +54,7 @@ void fn_INIT() {
 
 
 void fn_PLAY() {
-    playGame(); // Returns only when Pac-Man is caught by a ghost
+    playGame(); // Returns only when Pac-Man has lost all lives
 
     current_state = STATE_END;
 }

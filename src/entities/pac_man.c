@@ -15,6 +15,7 @@ extern Theme_t theme;
 
 Entity_t pac_man;
 uint16_t score = 0;
+uint8_t lives = 3;
 
 
 
@@ -232,6 +233,28 @@ void pacManInit(uint8_t startX, uint8_t startY){
     pac_man.direction = NONE;
 
     score = 0;
+    lives = 3;
 
     _adcInit();
+}
+
+void pacManReplace(uint8_t startX, uint8_t startY){
+    pac_man.x = startX;
+    pac_man.y = startY;
+    pac_man.direction = NONE;
+
+    // redraw pac-man in the new position
+    drawPacMan(pac_man.x, pac_man.y, theme, pac_man.direction);
+}
+
+bool isPacManDead(void){
+    return (lives == 0);
+}
+
+void pacManLoseLife(void){
+    if(lives > 0) lives--;
+}
+
+int pacManLives(void) {
+    return lives;
 }

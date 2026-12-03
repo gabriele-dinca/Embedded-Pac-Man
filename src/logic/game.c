@@ -21,6 +21,11 @@ static uint16_t prevTime;
 void initGame(void) {
     drawMaze(theme, 0);
 
+    //draw the heart
+    drawCell(15, 0, theme, HERT);
+    drawCell(15, 1, theme, HERT);
+    drawCell(15, 2, theme, HERT);
+
     pacManInit(13, 8);
     ghostInit(1, 1);
     gameTimerInit();
@@ -50,7 +55,19 @@ void playGame(void) {
             moveGhost();
         }
 
-        // If Pac-Man and a ghost are on the same cell, then the game ends
-        if(pac_man.x == ghost.x && pac_man.y == ghost.y) return;
+        // If Pac-Man and a ghost are on the same cell, then pacman lose a life
+        // If pacman has no more lives, then the game ends
+        if(pac_man.x == ghost.x && pac_man.y == ghost.y) {
+            drawCell(15, pacManLives()-1, theme, WALL);
+            pacManLoseLife();
+
+            if(isPacManDead()) {
+                return; // Game ends and the state machine will change to STATE_END
+            } else {
+                drawCell(pac_man.x, pac_man.y, theme, SPCE);
+                pacManReplace(13, 8);
+                ghostReplace(1, 1);
+            }
+        };
     }
 }

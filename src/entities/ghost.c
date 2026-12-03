@@ -177,3 +177,14 @@ void ghostInit(uint8_t startX, uint8_t startY){
 
     prev_cell = SPCE;
 }
+
+void ghostReplace(uint8_t startX, uint8_t startY){
+    //replace the ghost in the start position
+    ghost.x = startX;
+    ghost.y = startY;
+    ghost.direction = NONE;
+
+    // redraw ghost in the new position
+    drawCell(ghost.x, ghost.y, theme, GHST);
+    prev_cell = SPCE;
+}
