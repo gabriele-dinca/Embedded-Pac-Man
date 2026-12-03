@@ -1,10 +1,10 @@
 #ifndef __MAZE_H__
 #define __MAZE_H__
 
-#include <src/graphics/visual.h>
+#include "../graphics/visual.h"
 #include <stdint.h>
 #include <ti/grlib/grlib.h>
-#include "LcdDriver/Crystalfontz128x128_ST7735.h"
+#include "../../drivers/LcdDriver/Crystalfontz128x128_ST7735.h"
 
 
 // ************************ Definitions ************************

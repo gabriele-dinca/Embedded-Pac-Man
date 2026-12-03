@@ -3,7 +3,7 @@
 
 #include <stdint.h>
 #include <ti/grlib/grlib.h>
-#include "LcdDriver/Crystalfontz128x128_ST7735.h"
+#include "../../drivers/LcdDriver/Crystalfontz128x128_ST7735.h"
 
 
 // ************************ Definitions ************************

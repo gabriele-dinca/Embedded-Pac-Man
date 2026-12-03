@@ -35,8 +35,8 @@
 //
 //****************************************************************************
 
-#include <HAL_I2C.h>
-#include <HAL_OPT3001.h>
+#include "HAL_I2C.h"
+#include "HAL_OPT3001.h"
 #include <ti/devices/msp432p4xx/driverlib/driverlib.h>
 
 void OPT3001_init()

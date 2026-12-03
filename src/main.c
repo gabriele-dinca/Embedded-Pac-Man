@@ -1,11 +1,11 @@
 // PAC-MAN Main
 
 // HW dependent libs
-#include <Crystalfontz128x128_ST7735.h>
-#include <HAL_I2C.h>
-#include <HAL_MSP_EXP432P401R_Crystalfontz128x128_ST7735.h>
-#include <HAL_OPT3001.h>
-#include <src/logic/state_machine.h>
+#include "../drivers/LcdDriver/Crystalfontz128x128_ST7735.h"
+#include "../drivers/HAL_I2C.h"
+#include "../drivers/LcdDriver/HAL_MSP_EXP432P401R_Crystalfontz128x128_ST7735.h"
+#include "../drivers/HAL_OPT3001.h"
+#include "logic/state_machine.h"
 #include <ti/devices/msp432p4xx/inc/msp.h>
 #include <ti/devices/msp432p4xx/driverlib/driverlib.h>
 #include <ti/grlib/grlib.h>

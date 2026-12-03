@@ -1,10 +1,10 @@
 #include "state_machine.h"
-#include <HAL_OPT3001.h>
+#include "../../drivers/HAL_OPT3001.h"
 #include <ti/devices/msp432p4xx/driverlib/driverlib.h>
 #include <stdio.h>
-#include <src/graphics/full_window.h>
-#include <src/logic/game.h>
-#include <src/graphics/visual.h>
+#include "../graphics/full_window.h"
+#include "../logic/game.h"
+#include "../graphics/visual.h"
 
 
 // ************************ Definitions ************************
