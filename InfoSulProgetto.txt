@@ -4,7 +4,7 @@ Info su come setuppare il progetto se non hai mai usato Code Composer Studio
 -Unzippala in C:/ti, assicurati che la cartella sia solo ti\simplelink_msp432p4_sdk_3_40_01_02 e non ti\simplelink_msp432p4_sdk_3_40_01_02\simplelink_msp432p4_sdk_3_40_01_02
 -Segui le info sul github del corso
 -Crea un progetto (o scaricalo da Github non so)
--Finito le info del prof, rifare l'ultimo passaggio perÚ con C:\ti\simplelink_msp432p4_sdk_3_40_01_02\source\ti\grlib\lib\ccs\m4f\grlib.a
+-Finito le info del prof, rifare l'ultimo passaggio per√≤ con C:\ti\simplelink_msp432p4_sdk_3_40_01_02\source\ti\grlib\lib\ccs\m4f\grlib.a
 
 
 
@@ -21,8 +21,8 @@ Info sul progetto
 -La cartella 'logic' contiene cose relative alla logica del gioco
 	-State_machine gestisce il ciclo di vita del gioco
 	-Game_timer contiene il timer che genera i tick di gioco (1 tick = 150 ms)
-	-Game contiene la funzione che fa funzionare il gioco (muovere le entit‡)
--La cartella 'entities' contiene cose relative ad entit‡ che si muovono (pac man e fantasmi)
+	-Game contiene la funzione che fa funzionare il gioco (muovere le entit√†)
+-La cartella 'entities' contiene cose relative ad entit√† che si muovono (pac man e fantasmi)
 	-Pac_man contiene la funzione per far muovere pac-man (con raccolta di monete) e la configurazione del joystick
 	-Ghost contiene la funzione per far muovere il fantasma
 	-Entity.h contiene l'enum e struct condivisa tra ghost e pacman
@@ -32,28 +32,30 @@ Info sul progetto
 	
 Cose da fare
 -I fantasmi si rilasciano dalla gabbia in base alle monete mangiate, oppure se non mangi monete per 4 secondi
-	-Semplicemente gli sblocchi il movimento dandoli uno stato?? oppure pi˘ diretto cambiando dir o altro
+	-Semplicemente gli sblocchi il movimento dandoli uno stato?? oppure pi√π diretto cambiando dir o altro
 -I power-up quando vengono raccolti fanno scappare i fantasmi, se li prendi vinci X punti e il fantasma respawna in gabbia chiuso
-	-Il power-up Ë semplicemente una cella come le monete e viene raccolta normalmente come le monete in pac_man.c
-	-I fantasmi che scappano sono uno stato di una state machine?? perchË tutti scappano insieme, ma se respawna non scappa
+	-Il power-up √® semplicemente una cella come le monete e viene raccolta normalmente come le monete in pac_man.c
+	-I fantasmi che scappano sono uno stato di una state machine?? perch√® tutti scappano insieme, ma se respawna non scappa
 -I fantasmi hanno comportamenti diversi e sprite diverse
-	-Per semplicit‡ e per non avere 4-8 file meglio aggiungere un GHOST_TYPE enum a ghost.c e creare 4 istanze??
-	-Il comportamento in questo caso puÚ avere un unica funzione moveGhost pubblica, che usa uno switch sul tipo per chiamare la funzione specifica??
+	-Per semplicit√† e per non avere 4-8 file meglio aggiungere un GHOST_TYPE enum a ghost.c e creare 4 istanze??
+	-Il comportamento in questo caso pu√≤ avere un unica funzione moveGhost pubblica, che usa uno switch sul tipo per chiamare la funzione specifica??
 -Ricaricare la mappa quando vinci con le monete respawnate e lo score salvato
--Dare 3 vite a pacman, quando muore i fantasmi si richiudono ma la mappa con le monete e lo score rimangono uguali
--Fare un men˘ di avvio con la possibilit‡ di scegliere la mappa
+-Dare 3 vite a pacman
+	-quando muore i fantasmi si richiudono
+	-(fatto) la mappa con le monete e lo score rimangono uguali
+-Fare un men√π di avvio con la possibilit√† di scegliere la mappa
 	-Menu a tendina e si usa il joystyck o i bottoni per muoversi
 	-Se con il joystick servirebbe separare l'inizializzazione da pac_man.c e metterla in un file comune
-	-La mappa in maze.c Ë gi‡ un array di matrici, quindi basta aggiungerle e associarle all'indice giusto (anche le altre funzioni sono pronte con l'indice)
+	-La mappa in maze.c √® gi√† un array di matrici, quindi basta aggiungerle e associarle all'indice giusto (anche le altre funzioni sono pronte con l'indice)
 
 
 
 
 Opinioni
--Lasciare sprites e visual separati perchË uno Ë il contenitore l'altro la funzionalit‡ mi sembra pi˘ giusto
--Lasciare maze con la sua funzione di disegno mi sembra giusto perchË lavora su blocchi e non pixel
--Avere entity separato mi sembra corretto perchË sia pacman che i fantasmi si comportano allo stesso modo
--Tenere nelle entities solo il movimento senza logica del gioco mi sembra corretto perchË altrimenti un entit‡ ne gestisce altre e non c'Ë gerarchia
--ChatGPT mi ha preso per le palle e fatto mettere getElapsedTime in game_timer, perchË cosi se cambio il calcolo del tempo basta cambiare il return e non in altri file
--Avere game_timer separato mi sembra corretto perchË puÚ essere usato da pi˘ robe
+-Lasciare sprites e visual separati perch√® uno √® il contenitore l'altro la funzionalit√† mi sembra pi√π giusto
+-Lasciare maze con la sua funzione di disegno mi sembra giusto perch√® lavora su blocchi e non pixel
+-Avere entity separato mi sembra corretto perch√® sia pacman che i fantasmi si comportano allo stesso modo
+-Tenere nelle entities solo il movimento senza logica del gioco mi sembra corretto perch√® altrimenti un entit√† ne gestisce altre e non c'√® gerarchia
+-ChatGPT mi ha preso per le palle e fatto mettere getElapsedTime in game_timer, perch√® cosi se cambio il calcolo del tempo basta cambiare il return e non in altri file
+-Avere game_timer separato mi sembra corretto perch√® pu√≤ essere usato da pi√π robe
 -La cartella 'logic' se diventa troppo grossa va divisa in sotto sezioni (tipo state_machine e support)
